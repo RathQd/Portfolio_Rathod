@@ -37,12 +37,12 @@ const ExperienceTimeline = () => {
             role="Senior Analyst" 
             company="Accenture |" 
             year="2026 - Present" 
-            desc="Developing intellegent chat application and automating workflows using AI, LLM, MCP and cloud technologies."
+            desc="Developing intelligent chat application and automating workflows using AI, LLM, MCP and cloud technologies."
             />
         <ExperienceItem colorPalette="teal" size="lg"
             role="Digital Specialist Engineer" 
             company="Infosys |" 
-            year="2022 - Present" 
+            year="2022 - 2026" 
             desc="Developing REST APIs and automating data workflows using the Python stack and cloud technologies."
             />
         <ExperienceItem 
