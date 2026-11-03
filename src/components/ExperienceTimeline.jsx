@@ -33,6 +33,12 @@ const ExperienceTimeline = () => {
 
       <Flex justify="center" align="center" w="100%">
         <TimelineRoot colorPalette="teal" size="lg" maxW="500px" variant={'solid'} key={'solid'}>
+          <ExperienceItem colorPalette="teal" size="lg"
+            role="Senior Analyst" 
+            company="Accenture |" 
+            year="2026 - Present" 
+            desc="Developing intellegent chat application and automating workflows using AI, LLM, MCP and cloud technologies."
+            />
         <ExperienceItem colorPalette="teal" size="lg"
             role="Digital Specialist Engineer" 
             company="Infosys |" 
