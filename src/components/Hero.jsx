@@ -64,7 +64,7 @@ const Hero = () => {
           </div>
           <div className="stats">
             <div><b className="grad-text">4+</b><span>years in industry</span></div>
-            <div><b className="grad-text">15–20K</b><span>API requests / day</span></div>
+            <div><b className="grad-text">LLM</b><span>agents · RAG · CrewAI</span></div>
             <div><b className="grad-text">M.Tech</b><span>CSE · IIIT Vadodara</span></div>
           </div>
         </motion.div>
