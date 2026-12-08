@@ -1,15 +1,17 @@
 import Reveal from "./Reveal";
 
 const items = [
-  { hash: "a7f3c21", branch: "HEAD -> main", role: "Senior Analyst", org: "Accenture", year: "2026 — present", current: true,
-    desc: "Building intelligent chat applications and automating workflows with AI, LLMs, MCP and cloud technologies." },
-  { hash: "4e9b0d8", role: "Digital Specialist Engineer", org: "Infosys", year: "2022 — 2026",
-    desc: "Developed REST APIs and automated data workflows using the Python stack and cloud technologies." },
-  { hash: "19c6e5a", role: "M.Tech CSE — Research", org: "Indian Institute of Information Technology", year: "",
-    desc: "Deepened expertise in AI, ML and data analytics; hands‑on with big data technologies and statistical analysis for real‑world problems." },
-  { hash: "0b2d7f1", role: "B.E. Computer Science", org: "Government Engineering College", year: "",
-    desc: "Foundation in software development, data structures, algorithms, databases and networking." },
+  { hash: "a7f3c21", branch: "HEAD -> main", role: "Senior Analyst", org: "Accenture · Pune", year: "Mar 2026 — present", current: true,
+    desc: "Building enterprise GenAI chatbots and RAG solutions on Azure OpenAI (GPT‑4) with vector databases for knowledge discovery. Automating Jira ticket validation and document generation with AI workflows, and shipping secure FastAPI microservices integrated with Jira and ServiceNow." },
+  { hash: "4e9b0d8", role: "Software Engineer", org: "Infosys · Bengaluru", year: "Jul 2022 — Mar 2026",
+    desc: "Designed high‑performance REST APIs for complex insurance business logic, handling 15K–20K requests daily with FastAPI, Pydantic, Redis and PostgreSQL. Worked with Kafka, ADF and PySpark, Dockerized microservices, and set up GitLab CI/CD with Pytest. Received client Reward & Recognition." },
+  { hash: "19c6e5a", role: "M.Tech, Computer Science & Engineering", org: "IIIT Vadodara", year: "2020 — 2022",
+    desc: "Postgraduate study in computer science with a focus on AI, ML and data analytics. Qualified GATE 2020." },
+  { hash: "0b2d7f1", role: "B.E., Computer Engineering", org: "Government Engineering College, Bhavnagar", year: "2016 — 2020",
+    desc: "Foundation in algorithms, data structures, object‑oriented design and databases." },
 ];
+
+const certs = ["Infosys Certified Python Programmer", "Infosys Certified GCP Cloud Data Associate", "Infosys Certified AWS Cloud Practitioner", "GATE 2020 Qualified", "Cambridge English B2"];
 
 const ExperienceTimeline = () => (
   <section>
@@ -31,6 +33,12 @@ const ExperienceTimeline = () => (
           </Reveal>
         ))}
       </div>
+      <Reveal>
+        <div className="eyebrow" style={{ marginTop: 10 }}>// certifications</div>
+        <div className="chips" style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 14 }}>
+          {certs.map((c) => <span className="chip" key={c}>✓ {c}</span>)}
+        </div>
+      </Reveal>
     </div>
   </section>
 );

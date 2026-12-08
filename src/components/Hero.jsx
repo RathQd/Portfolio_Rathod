@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FiDownload, FiArrowRight } from "react-icons/fi";
 
-const roles = ["AI Engineer", "Data Engineer", "LLM & Agent Builder", "Backend / API Engineer"];
+const roles = ["AI & Data Engineer", "GenAI · RAG · Multi-agent", "PySpark · Kafka · Databricks", "FastAPI Microservices"];
 
 const useTyping = (words) => {
   const [text, setText] = useState("");
@@ -26,16 +26,16 @@ const useTyping = (words) => {
 
 const codeLines = [
   <><span className="c"># agent.py — what I build</span></>,
-  <><span className="k">from</span> dharmraj <span className="k">import</span> LLM, Pipeline, MCP</>,
+  <><span className="k">from</span> dharmraj <span className="k">import</span> LLM, Pipeline, Crew</>,
   <> </>,
   <>pipeline = <span className="f">Pipeline</span>(</>,
-  <>    source=<span className="s">"postgres://events"</span>,</>,
-  <>    transform=[<span className="f">clean</span>, <span className="f">embed</span>, <span className="f">index</span>],</>,
+  <>    source=<span className="s">"kafka://claims-events"</span>,</>,
+  <>    transform=[<span className="f">spark_clean</span>, <span className="f">embed</span>, <span className="f">index</span>],</>,
   <>)</>,
-  <>agent = <span className="f">LLM</span>(tools=<span className="f">MCP</span>.<span className="f">discover</span>(), rag=pipeline)</>,
+  <>crew = <span className="f">Crew</span>(llm=<span className="f">LLM</span>(<span className="s">"azure-gpt-4"</span>), rag=pipeline)</>,
   <> </>,
-  <><span className="k">await</span> agent.<span className="f">run</span>(<span className="s">"automate the workflow"</span>)</>,
-  <><span className="c"># ✓ 1,284 records processed in </span><span className="n">0.42s</span></>,
+  <><span className="k">await</span> crew.<span className="f">run</span>(<span className="s">"validate jira tickets"</span>)</>,
+  <><span className="c"># ✓ ticket validated · docs generated</span></>,
 ];
 
 const Hero = () => {
@@ -51,21 +51,21 @@ const Hero = () => {
     <section className="hero">
       <div className="container hero-grid">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-          <span className="badge"><span className="dot" /> Senior Analyst @ Accenture</span>
+          <span className="badge"><span className="dot" /> AI &amp; Data Engineer · Senior Analyst @ Accenture</span>
           <h1>Dharmraj <span className="grad-text">Rathod</span></h1>
           <div className="typed">&gt; {typed}<span className="caret">&nbsp;</span></div>
           <p className="lead">
-            I build intelligent systems end‑to‑end — from data pipelines and scalable FastAPI backends
-            to LLM‑powered chat apps and MCP agents that automate real workflows.
+            I design GenAI chatbots and RAG systems on Azure OpenAI, build multi‑agent workflows that automate
+            enterprise processes, and engineer the data pipelines and FastAPI microservices that power them.
           </p>
           <div className="cta">
             <a className="btn primary" href="#projects">View work <FiArrowRight /></a>
-            <a className="btn ghost" href="/DharmrajRathod.pdf" download><FiDownload /> resume.pdf</a>
+            <a className="btn ghost" href="/Dharmraj_Rathod_AI_Data_Engineer.pdf" download="Dharmraj_Rathod_AI_Data_Engineer.pdf"><FiDownload /> resume.pdf</a>
           </div>
           <div className="stats">
-            <div><b className="grad-text">4+</b><span>years shipping</span></div>
-            <div><b className="grad-text">LLM</b><span>agents · RAG · MCP</span></div>
-            <div><b className="grad-text">M.Tech</b><span>AI / ML research</span></div>
+            <div><b className="grad-text">4+</b><span>years in industry</span></div>
+            <div><b className="grad-text">15–20K</b><span>API requests / day</span></div>
+            <div><b className="grad-text">M.Tech</b><span>CSE · IIIT Vadodara</span></div>
           </div>
         </motion.div>
 
