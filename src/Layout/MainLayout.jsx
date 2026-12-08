@@ -8,7 +8,7 @@ const MainLayout = () => (
     <div className="site">
       <Navbar />
       <main><Outlet /></main>
-      <footer>built with React · framer‑motion · a lot of ☕ — © {new Date().getFullYear()} Dharmraj Rathod</footer>
+      <footer>© {new Date().getFullYear()} Dharmraj Rathod · AI &amp; Data Engineer · <a href="#home" style={{ color: "inherit" }}>back to top ↑</a></footer>
     </div>
   </>
 );

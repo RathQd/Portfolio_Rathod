@@ -1,12 +1,12 @@
 import Reveal from "./Reveal";
-import { SiPython, SiFastapi, SiPydantic, SiPostgresql, SiDocker, SiGithubactions, SiReact, SiNodedotjs, SiLangchain, SiPandas, SiGit } from "react-icons/si";
+import { SiPython, SiFastapi, SiPydantic, SiPostgresql, SiDocker, SiGithubactions, SiReact, SiLangchain, SiPandas, SiGit } from "react-icons/si";
 import { TbBrain, TbApi, TbVectorTriangle, TbCloud, TbPlugConnected } from "react-icons/tb";
 
 const stages = [
   { n: "01", title: "Ingest & Store", accent: "#22d3ee", items: [[SiPostgresql, "PostgreSQL"], [TbApi, "REST APIs"], [SiPandas, "Pandas"], [TbCloud, "Cloud"]] },
-  { n: "02", title: "Transform", accent: "#a3e635", items: [[SiPython, "Python"], [SiPydantic, "Pydantic"], [TbVectorTriangle, "Embeddings"], [SiGit, "Git"]] },
+  { n: "02", title: "Transform", accent: "#a3e635", items: [[SiPython, "Python"], [SiPydantic, "Pydantic"], [TbVectorTriangle, "Embeddings"]] },
   { n: "03", title: "Intelligence", accent: "#a78bfa", items: [[TbBrain, "LLMs"], [SiLangchain, "RAG / Agents"], [TbPlugConnected, "MCP"]] },
-  { n: "04", title: "Serve & Ship", accent: "#f472b6", items: [[SiFastapi, "FastAPI"], [SiDocker, "Docker"], [SiGithubactions, "CI/CD"], [SiReact, "React"], [SiNodedotjs, "Node.js"]] },
+  { n: "04", title: "Serve & Ship", accent: "#f472b6", items: [[SiFastapi, "FastAPI"], [SiDocker, "Docker"], [SiGithubactions, "CI/CD"], [SiGit, "Git"], [SiReact, "React"]] },
 ];
 
 const TechStack = () => (
