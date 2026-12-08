@@ -1,39 +1,32 @@
-import React from "react";
-import { Box, Heading, Text, VStack, Icon, Separator } from "@chakra-ui/react";
-import { FaMapMarkerAlt, FaPhone, FaEnvelope } from "react-icons/fa";
+import Reveal from "./Reveal";
+import { FiMail } from "react-icons/fi";
 
-const GetInTouch = () => {
-  return (
-    <Box
-      textAlign="center"
-      maxW={{ base: "90%", md: "400px" }} // Responsive width
-      mx="auto"
-      color="white"
-      p={{ base: 4, md: 6 }} // Responsive padding
-      borderRadius="lg"
-      boxShadow="md"
-    >
-      <Separator mb={4} />
-      <Heading size={{ base: "lg", md: "xl" }} mb={4} >
-        Get In Touch
-      </Heading>
-      <VStack spacing={{ base: 2, md: 3 }} align="center">
-        <Text fontSize={{ base: "sm", md: "md" }}>
-          <Icon as={FaMapMarkerAlt} color="red.400" mr={2} />
-          India
-        </Text>
-        <Text fontSize={{ base: "sm", md: "md" }}>
-          <Icon as={FaPhone} color="blue.400" mr={2} />
-          +91 9979793462
-        </Text>
-        <Text fontSize={{ base: "sm", md: "md" }}>
-          <Icon as={FaEnvelope} color="green.400" mr={2} />
-          dharmraj98r@gmail.com 
-        </Text>
-      </VStack>
-      <Separator mt={4} />
-    </Box>
-  );
-};
-
+const GetInTouch = () => (
+  <section>
+    <div className="container contact">
+      <Reveal>
+        <div className="eyebrow">// 04 — CONTACT</div>
+        <h2 className="section-title">Let's build something <span className="grad-text">intelligent</span></h2>
+        <p className="section-sub">Open to conversations about AI engineering, data platforms and LLM‑powered products.</p>
+        <a className="btn primary" href="mailto:dharmraj98r@gmail.com"><FiMail /> Say hello</a>
+      </Reveal>
+      <Reveal delay={0.15}>
+        <div className="terminal">
+          <div className="bar">
+            <i style={{ background: "#ff5f57" }} /><i style={{ background: "#febc2e" }} /><i style={{ background: "#28c840" }} />
+            <small>GET /api/contact</small>
+          </div>
+<pre>{`{`}
+{"\n  "}<span className="f">"status"</span>: <span className="s">"open_to_opportunities"</span>,
+{"\n  "}<span className="f">"location"</span>: <span className="s">"India"</span>,
+{"\n  "}<span className="f">"email"</span>: <a href="mailto:dharmraj98r@gmail.com" className="s">"dharmraj98r@gmail.com"</a>,
+{"\n  "}<span className="f">"phone"</span>: <a href="tel:+919979793462" className="s">"+91 9979793462"</a>,
+{"\n  "}<span className="f">"github"</span>: <a href="https://github.com/RathQd" target="_blank" rel="noreferrer" className="s">"RathQd"</a>,
+{"\n  "}<span className="f">"linkedin"</span>: <a href="https://www.linkedin.com/in/rathqd/" target="_blank" rel="noreferrer" className="s">"rathqd"</a>
+{"\n}"}</pre>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+);
 export default GetInTouch;

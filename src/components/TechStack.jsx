@@ -1,70 +1,39 @@
-import React from "react";
-import { Box, VStack, Text, Icon, SimpleGrid, Tooltip } from "@chakra-ui/react";
-import { motion } from "framer-motion";
-import { FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaJs, FaGitAlt, FaDatabase, FaDocker } from "react-icons/fa";
-import { SiPython, SiFastapi, SiPydantic  } from "react-icons/si";
-import { BiLogoPostgresql } from "react-icons/bi";
-import { TbApi } from "react-icons/tb";
+import Reveal from "./Reveal";
+import { SiPython, SiFastapi, SiPydantic, SiPostgresql, SiDocker, SiGithubactions, SiReact, SiNodedotjs, SiLangchain, SiPandas, SiGit } from "react-icons/si";
+import { TbBrain, TbApi, TbVectorTriangle, TbCloud, TbPlugConnected } from "react-icons/tb";
 
-
-// Motion wrapper for smooth animation
-const MotionBox = motion.create(Box);
-
-const techs = [
-  { name: "Python", icon: SiPython, color: "#3776AB" },
-  { name: "FastAPI", icon: SiFastapi, color: "#009688" },
-  { name: "React", icon: FaReact, color: "#61DAFB" },
-  { name: "Node.js", icon: FaNodeJs, color: "#339933" },
-  { name: "APIs", icon: TbApi, color: "#E34F26" },
-  { name: "Pydantic", icon: SiPydantic, color: "#ffcc00" },
-  { name: "Docker", icon: FaDocker, color: "#2496ED" },
-  { name: "Git", icon: FaGitAlt, color: "#F05032" },
-  { name: "Database", icon: FaDatabase, color: "#4DB33D" },
-  { name: "Postgres", icon: BiLogoPostgresql , color: "#336791" }
+const stages = [
+  { n: "01", title: "Ingest & Store", accent: "#22d3ee", items: [[SiPostgresql, "PostgreSQL"], [TbApi, "REST APIs"], [SiPandas, "Pandas"], [TbCloud, "Cloud"]] },
+  { n: "02", title: "Transform", accent: "#a3e635", items: [[SiPython, "Python"], [SiPydantic, "Pydantic"], [TbVectorTriangle, "Embeddings"], [SiGit, "Git"]] },
+  { n: "03", title: "Intelligence", accent: "#a78bfa", items: [[TbBrain, "LLMs"], [SiLangchain, "RAG / Agents"], [TbPlugConnected, "MCP"]] },
+  { n: "04", title: "Serve & Ship", accent: "#f472b6", items: [[SiFastapi, "FastAPI"], [SiDocker, "Docker"], [SiGithubactions, "CI/CD"], [SiReact, "React"], [SiNodedotjs, "Node.js"]] },
 ];
 
-const TechStack = () => {
-  return (
-    <Box
-      w="100%"
-      py={10}
-      px={{ base: "20%", md: "30%", lg: "30%" }}
-      bgGradient="linear(to-r, gray.900, gray.800)"
-      color="white"
-      textAlign="center"
-      mb={12}
-      mt={12}
-    >
-      <Text fontSize={{ base: "2xl", md: "3xl", lg: "3xl" }} mb={5}>
-        Technologies
-      </Text>
-
-      <SimpleGrid
-        columns={{ base: 5, md: 5, lg: 5 }}
-        spacing={1} // Reduced spacing between icons
-        justifyItems="center"
-      >
-        {techs.map((tech, index) => (
-          <VStack key={index} spacing={2}>
-            <MotionBox
-              p={3}
-              borderRadius="full"
-              whileHover={{ scale: 1.1 }} // Fix: Move hover animation here
-              animate={{ y: [0, -10, 0], scale: [1, 1.1, 1] }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: index * 0.9,
-              }}
-            >
-              <Icon as={tech.icon} boxSize={{ base: 7, md: 5, lg: 8 }} color={tech.color} />
-            </MotionBox>
-          </VStack>
+const TechStack = () => (
+  <section>
+    <div className="container">
+      <Reveal>
+        <div className="eyebrow">// 01 — THE STACK</div>
+        <h2 className="section-title">My toolkit, as a <span className="grad-text">data pipeline</span></h2>
+        <p className="section-sub">Raw data in, intelligent product out. These are the tools I reach for at every stage.</p>
+      </Reveal>
+      <div className="pipeline">
+        {stages.map((s, i) => (
+          <Reveal key={s.n} delay={i * 0.12}>
+            <div className="stage" style={{ "--accent": s.accent }}>
+              <div className="num">stage_{s.n}</div>
+              <h3>{s.title}</h3>
+              <div className="chips">
+                {s.items.map(([Icon, label]) => (
+                  <span className="chip" key={label}><Icon color={s.accent} /> {label}</span>
+                ))}
+              </div>
+              {i < stages.length - 1 && <div className="flow" />}
+            </div>
+          </Reveal>
         ))}
-      </SimpleGrid>
-    </Box>
-  );
-};
-
+      </div>
+    </div>
+  </section>
+);
 export default TechStack;

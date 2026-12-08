@@ -1,67 +1,37 @@
-import React from "react";
-import { Box, Flex, Text, Separator} from "@chakra-ui/react";
-import {
-  TimelineItem,
-  TimelineRoot,
-  TimelineConnector,
-  TimelineContent,
-  TimelineTitle,
-  TimelineDescription,
-} from "@/components/ui/timeline";
-import { LuBriefcase, LuCode, LuGraduationCap } from "react-icons/lu";
-import ExperienceItem from "./ExperienceItem";
+import Reveal from "./Reveal";
 
-const ExperienceTimeline = () => {
-    const techProject1 = ["Python ", "REST APIs ", "FastAPI "];
-    const techProject2 = ["Python ", "REST APIs ", "FastAPI "];
-    const techProject3 = ["Python ", "REST APIs ", "FastAPI "];
-    const techProject4 = ["Python ", "REST APIs ", "FastAPI "];
-  return (
-    <Box
-      w="100%"
-      py={{ base: 10, md: 20 }}
-      px={{ base: "5%", md: "10%", lg: "15%" }}
-      color="white"
-    >
-      <Text
-        fontSize={{ base: "2xl", md: "3xl", lg: "4xl" }}
-        mb={{ base: 8, md: 10, lg: 12 }}
-        textAlign="center"
-      >
-        Professional Journey
-      </Text>
+const items = [
+  { hash: "a7f3c21", branch: "HEAD -> main", role: "Senior Analyst", org: "Accenture", year: "2026 — present", current: true,
+    desc: "Building intelligent chat applications and automating workflows with AI, LLMs, MCP and cloud technologies." },
+  { hash: "4e9b0d8", role: "Digital Specialist Engineer", org: "Infosys", year: "2022 — 2026",
+    desc: "Developed REST APIs and automated data workflows using the Python stack and cloud technologies." },
+  { hash: "19c6e5a", role: "M.Tech CSE — Research", org: "Indian Institute of Information Technology", year: "",
+    desc: "Deepened expertise in AI, ML and data analytics; hands‑on with big data technologies and statistical analysis for real‑world problems." },
+  { hash: "0b2d7f1", role: "B.E. Computer Science", org: "Government Engineering College", year: "",
+    desc: "Foundation in software development, data structures, algorithms, databases and networking." },
+];
 
-      <Flex justify="center" align="center" w="100%">
-        <TimelineRoot colorPalette="teal" size="lg" maxW="500px" variant={'solid'} key={'solid'}>
-          <ExperienceItem colorPalette="teal" size="lg"
-            role="Senior Analyst" 
-            company="Accenture |" 
-            year="2026 - Present" 
-            desc="Developing intelligent chat application and automating workflows using AI, LLM, MCP and cloud technologies."
-            />
-        <ExperienceItem colorPalette="teal" size="lg"
-            role="Digital Specialist Engineer" 
-            company="Infosys |" 
-            year="2022 - 2026" 
-            desc="Developing REST APIs and automating data workflows using the Python stack and cloud technologies."
-            />
-        <ExperienceItem 
-            role="M.Tech CSE Research Student" 
-            company="Indian Institute Of Information Technology" 
-            year="" 
-            desc="Developed expertise in AI, ML, and data analytics. Gained hands-on experience with big data technologies and statistical analysis for solving real-world problems."
-            />
-        <ExperienceItem 
-            role="B.E CSE" 
-            company="Government Engineering College" 
-            year="" 
-            desc="Gained a strong foundation in software development, data structures, and algorithms. Learned about databases, networking, and worked on real-world projects."
-            />
-        
-        </TimelineRoot>
-      </Flex>
-    </Box>
-  );
-};
-
+const ExperienceTimeline = () => (
+  <section>
+    <div className="container">
+      <Reveal>
+        <div className="eyebrow">// 03 — git log --career</div>
+        <h2 className="section-title">Professional <span className="grad-text">journey</span></h2>
+        <p className="section-sub">Every commit that got me here.</p>
+      </Reveal>
+      <div className="log">
+        {items.map((it, i) => (
+          <Reveal key={it.hash} delay={i * 0.08}>
+            <div className={`commit ${it.current ? "current" : ""}`}>
+              <div className="hash">commit {it.hash} {it.branch && <b>({it.branch})</b>} {it.year && `· ${it.year}`}</div>
+              <h3>{it.role}</h3>
+              <div className="org">@ {it.org}</div>
+              <p>{it.desc}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 export default ExperienceTimeline;

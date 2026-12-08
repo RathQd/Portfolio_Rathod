@@ -1,121 +1,86 @@
-import React from "react";
-import { Box, Heading, Text, Button, Image, VStack, Stack } from "@chakra-ui/react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { FiDownload, FiArrowRight } from "react-icons/fi";
 
-const MotionHeading = motion.create(Heading);
-const MotionText = motion.create(Text);
-const MotionButton = motion.create(Button);
-const MotionImage = motion.create(Image);
+const roles = ["AI Engineer", "Data Engineer", "LLM & Agent Builder", "Backend / API Engineer"];
 
-const Hero = () => {
-  return (
-    <Box
-      minH="80vh"
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-      px={{ base: "5%", md: "8%", lg: "15%" }}
-      key={Math.random()} // Forces re-animation when component is re-mounted
-    >
-      <Stack
-        direction={{ base: "column-reverse", md: "row" }}
-        spacing={{ base: 10, md: 30 }}
-        mx={50}
-        align="center"
-        justify="center"
-        w="full"
-        textAlign={{ base: "center", md: "left" }}
-      >
-        {/* Left Side - Text Content */}
-        <VStack align={{ base: "center", md: "flex-start" }} spacing={4} color="white">
-      
-          {/* Name Animation - Slides from left */}
-          <MotionHeading 
-            as="h1"
-            mt={{ base: "40px" }}
-            size={{ base: "2xl", md: "3xl" }}
-            initial={{ x: -100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
-            Dharmraj Rathod
-          </MotionHeading>
-
-          {/* Job Title - Fades In */}
-          <MotionText
-            fontSize={{ base: "xl", md: "2xl" }}
-            color="gray.300"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
-          >
-            Software Engineer
-          </MotionText>
-
-          {/* Description - Slides from bottom */}
-          <MotionText
-            fontSize={{ base: "md", md: "lg" }}
-            color="gray.400"
-            width={{ base: "", md: "650px" }}
-            lineHeight="tall"
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 1, delay: 0.4 }}
-          >
-            Solution-driven software developer with expertise in FastAPI, PostgreSQL, and Python, building scalable backend systems. Skilled in Docker, containerization, automation, CI/CD, and testing for efficient workflows. Proficient in Git for version control and familiar with React & Node.js for full-stack development.
-          </MotionText>
-
-          {/* Button - Zooms in */}
-          <MotionButton
-            as="a"
-            href="/DharmrajRathod.pdf"
-            download
-            colorScheme="teal"
-            borderRadius="full"
-            border="2px solid white"
-            size="lg"
-            _hover={{ bg: "teal.600" }}
-            _active={{ bg: "teal.600" }}
-            _focus={{ bg: "teal.600", outline: "none" }}
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.6, ease: "easeOut" }}
-          >
-            Download Resume
-          </MotionButton>
-
-        </VStack>
-
-        {/* Right Side - Animated Image */}
-        <Box
-          width={{ base: "165px", md: "300px", lg: "450px" }}
-          height={{ base: "165px", md: "250px", lg: "430px" }}
-          // ml={{ base: "45px", md: "0px", lg: "0px" }}
-          borderRadius="full"
-          border="2px solid white"
-          overflow="hidden"
-          boxShadow="2xl"
-          display="flex"
-          alignItems="center"
-          justifyContent="center"
-        >
-          <MotionImage
-            src="./dharam1.PNG"
-            alt="DharmrajRathod"
-            objectFit="contain"
-            mt={{ base: "80px", md: "0px", lg: "0px" }}
-            ml={{ base: "0px", md: "30px", lg: "0px" }}
-            mr={{ base: "15px", md: "45px", lg: "30px" }}
-            transform="scale(1)"
-            initial={{ opacity: 0, scale: 1.2 }}
-            animate={{ opacity: 1, scale: 1.1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            whileHover={{ scale: 1.15 }} // Zoom effect on hover
-          />
-        </Box>
-      </Stack>
-    </Box>
-  );
+const useTyping = (words) => {
+  const [text, setText] = useState("");
+  const [i, setI] = useState(0);
+  const [del, setDel] = useState(false);
+  useEffect(() => {
+    const word = words[i % words.length];
+    const t = setTimeout(() => {
+      if (!del) {
+        setText(word.slice(0, text.length + 1));
+        if (text.length + 1 === word.length) setTimeout(() => setDel(true), 1400);
+      } else {
+        setText(word.slice(0, text.length - 1));
+        if (text.length - 1 === 0) { setDel(false); setI(i + 1); }
+      }
+    }, del ? 40 : 85);
+    return () => clearTimeout(t);
+  }, [text, del, i, words]);
+  return text;
 };
 
+const codeLines = [
+  <><span className="c"># agent.py — what I build</span></>,
+  <><span className="k">from</span> dharmraj <span className="k">import</span> LLM, Pipeline, MCP</>,
+  <> </>,
+  <>pipeline = <span className="f">Pipeline</span>(</>,
+  <>    source=<span className="s">"postgres://events"</span>,</>,
+  <>    transform=[<span className="f">clean</span>, <span className="f">embed</span>, <span className="f">index</span>],</>,
+  <>)</>,
+  <>agent = <span className="f">LLM</span>(tools=<span className="f">MCP</span>.<span className="f">discover</span>(), rag=pipeline)</>,
+  <> </>,
+  <><span className="k">await</span> agent.<span className="f">run</span>(<span className="s">"automate the workflow"</span>)</>,
+  <><span className="c"># ✓ 1,284 records processed in </span><span className="n">0.42s</span></>,
+];
+
+const Hero = () => {
+  const typed = useTyping(roles);
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (shown >= codeLines.length) return;
+    const t = setTimeout(() => setShown(shown + 1), 260);
+    return () => clearTimeout(t);
+  }, [shown]);
+
+  return (
+    <section className="hero">
+      <div className="container hero-grid">
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+          <span className="badge"><span className="dot" /> Senior Analyst @ Accenture</span>
+          <h1>Dharmraj <span className="grad-text">Rathod</span></h1>
+          <div className="typed">&gt; {typed}<span className="caret">&nbsp;</span></div>
+          <p className="lead">
+            I build intelligent systems end‑to‑end — from data pipelines and scalable FastAPI backends
+            to LLM‑powered chat apps and MCP agents that automate real workflows.
+          </p>
+          <div className="cta">
+            <a className="btn primary" href="#projects">View work <FiArrowRight /></a>
+            <a className="btn ghost" href="/DharmrajRathod.pdf" download><FiDownload /> resume.pdf</a>
+          </div>
+          <div className="stats">
+            <div><b className="grad-text">4+</b><span>years shipping</span></div>
+            <div><b className="grad-text">LLM</b><span>agents · RAG · MCP</span></div>
+            <div><b className="grad-text">M.Tech</b><span>AI / ML research</span></div>
+          </div>
+        </motion.div>
+
+        <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2 }}>
+          <div className="avatar"><img src="/dharam1.PNG" alt="Dharmraj Rathod" /></div>
+          <div className="terminal">
+            <div className="bar">
+              <i style={{ background: "#ff5f57" }} /><i style={{ background: "#febc2e" }} /><i style={{ background: "#28c840" }} />
+              <small>python agent.py</small>
+            </div>
+            <pre>{codeLines.slice(0, shown).map((l, k) => <div key={k}>{l}</div>)}</pre>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
 export default Hero;
